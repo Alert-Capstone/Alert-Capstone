@@ -1,0 +1,118 @@
+/* App 셸 스타일 — 사이드바 + 본문 2단 레이아웃, 페이지 전환은 표시/숨김으로 처리 */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;   /* 모바일 주소창 접힘/펼침에 따른 100vh 점프 방지(지원 브라우저만) */
+}
+.app-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.app-view {
+  display: none;
+  flex: 1;
+  min-height: 0;
+}
+.app-view.on {
+  display: flex;
+  flex-direction: column;
+}
+.app-error {
+  margin: 16px 24px 0;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* 사이드바 닫혔을 때 다시 여는 버튼 — 본문 좌상단에 떠 있음 (배경 없음, 아이콘만) */
+.app-sidebar-open {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ink-2);
+  transition: color .12s, transform .12s var(--ease);
+}
+.app-sidebar-open:hover,
+.app-sidebar-open:active {
+  background: transparent;
+}
+.app-sidebar-open:hover {
+  color: var(--ink);
+}
+.app-sidebar-open:active {
+  transform: scale(.94);
+}
+.app-sidebar-open svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* 사이드바 닫혔을 때 다시 여는 보조 버튼 — 화면 세로 중앙, 좌측 가장자리
+   (상단 버튼과 별개로, sb-collapse와 짝을 이루는 위치에 하나 더 둔다) */
+.app-sidebar-reopen {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 80px;
+  border: none;
+  border-radius: 0 16px 16px 0;
+  background: transparent;
+  color: var(--ink-2);
+  transform: translateY(-50%);
+  transition: color .12s;
+}
+.app-sidebar-reopen:hover,
+.app-sidebar-reopen:active {
+  background: transparent;
+}
+.app-sidebar-reopen:hover {
+  color: #000;
+}
+.app-sidebar-reopen svg {
+  width: 32px;
+  height: 32px;
+}
+/* sb-collapse와 짝을 맞춘 동작 — 호버 중 계속 오른쪽으로 움직였다가
+   돌아오기를 반복 */
+@keyframes app-sidebar-reopen-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(7px); }
+}
+.app-sidebar-reopen:hover svg {
+  animation: app-sidebar-reopen-nudge .7s ease-in-out infinite;
+}
+@media (max-width: 980px) {
+  .app-sidebar-reopen {
+    display: none;
+  }
+}
+
+/* 좁은 화면에서 사이드바가 오버레이로 뜰 때만 어둡게 가리는 배경 — 탭하면 닫힘 */
+.app-scrim {
+  display: none;
+}
+@media (max-width: 980px) {
+  .app-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .28);
+    z-index: 40;
+  }
+}

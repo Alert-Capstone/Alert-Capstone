@@ -1,0 +1,149 @@
+/* MapPage 스타일 — 애플 스타일: 그레이 배경 위 흰 카드(radius 18, 은은한 그림자).
+   카드 내부 항목은 구분선 리스트로만 나눈다 */
+.map-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.mp-inner {
+  padding: 30px 32px 48px;
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+}
+.map-page h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.mp-hint {
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin-left: 10px;
+  letter-spacing: -0.01em;
+}
+.mp-inner > * {
+  animation: rise .45s var(--ease);
+}
+.mp-card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 26px 30px;
+}
+.mp-summary.mp-card {
+  padding: 32px 36px 28px;
+}
+.mp-summary h2 {
+  font-size: 22px;
+  margin-bottom: 26px;
+}
+.mp-summary {
+  margin-bottom: 20px;
+}
+.mp-summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.mp-summary-body > .firebars {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.mp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.mp-facility { margin-bottom: 20px; }
+.mp-split .mp-summary { margin-bottom: 0; }
+.mp-split > section { min-width: 0; }
+/* 태블릿 — 도면/선택 지점 패널을 세로로 쌓고 여백만 소폭 조정 */
+@media (max-width: 980px) {
+  .mp-split {
+    grid-template-columns: 1fr;
+  }
+  .mp-inner {
+    padding: 24px 20px 40px;
+  }
+  .mp-summary.mp-card {
+    padding: 26px 24px 22px;
+  }
+}
+
+/* 모바일 — 좁은 화면에 맞춰 큰 폭으로 축소 */
+@media (max-width: 600px) {
+  .mp-inner {
+    padding: 56px 14px 32px;
+  }
+  .mp-card {
+    padding: 18px 16px;
+  }
+  .mp-summary.mp-card {
+    padding: 20px 16px 18px;
+  }
+  .mp-summary h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+  .mp-summary-body {
+    gap: 22px;
+  }
+  .mp-hint {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
+.mp-loading {
+  color: var(--ink-2);
+}
+
+/* 지표 상세 영역 — 요약 그리드 아래, 구분선으로 분리 */
+.mp-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.mp-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.mp-detail-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.mp-detail-head button {
+  border: none;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+.mp-detail-head button:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.mp-detail-sum {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.mp-detail-chart {
+  display: block;
+  max-width: 100%;
+  margin: 10px 0 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+/* 선택 지점 지표 클릭 시 하단에 펼쳐지는 전체 너비 상세(표+그래프) */
+.mp-device-detail {
+  margin-top: 20px;
+}

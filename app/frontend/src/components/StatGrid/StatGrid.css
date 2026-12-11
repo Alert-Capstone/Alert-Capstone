@@ -1,0 +1,99 @@
+/* StatGrid 스타일 — 가로 지표 그리드, 셀 테두리 없이 세로 헤어라인으로만 구분 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  row-gap: 28px;
+}
+.sg-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 26px;
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+.sg-cell:first-child {
+  border-left: none;
+  padding-left: 2px;
+}
+.sg-label {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+.sg-value {
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sg-value.warn {
+  color: var(--orange);
+}
+.sg-extra {
+  color: var(--ink-2);
+  font-size: 14px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 클릭 가능한 지표 셀 — 버튼 리셋 + 호버/선택 표시 */
+.sg-btn {
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background .13s;
+}
+.sg-btn:hover {
+  background: var(--blue-soft);
+}
+.sg-btn.on .sg-label,
+.sg-btn.on .sg-more {
+  color: var(--blue);
+}
+.sg-more {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+.sg-btn:hover .sg-more {
+  color: var(--blue);
+}
+
+/* 모바일 — 2열로 고정하고 값·여백을 줄여 좁은 화면에서도 안 깨지게 */
+@media (max-width: 600px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+  .sg-cell {
+    padding: 2px 12px;
+  }
+  .sg-cell:nth-child(odd) {
+    border-left: none;
+    padding-left: 2px;
+  }
+  .sg-label {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .sg-value {
+    font-size: 24px;
+    white-space: normal;
+  }
+  .sg-extra {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+}

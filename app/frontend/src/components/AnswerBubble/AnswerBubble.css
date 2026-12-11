@@ -1,0 +1,147 @@
+/* AnswerBubble 스타일 — 그레이 말풍선 내부: 요약 크게, 상세 접기,
+   되묻기 후속 질문은 흰 필 버튼. 경고 수치만 주황 */
+.ab-lead {
+  margin: 0 0 5px;
+  font-weight: 450;
+  font-size: 16.5px;
+  letter-spacing: -0.02em;
+}
+.ab-alert {
+  color: var(--orange);
+}
+.ab-lead a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.ab-note {
+  margin: 0 0 2px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.ab-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ab-chip {
+  border: none;
+  background: var(--card);
+  color: var(--blue);
+  font-weight: 500;
+  font-size: 14.5px;
+  border-radius: 9999px;
+  padding: 10px 18px;
+  text-align: left;
+  transition: background .12s, color .12s;
+}
+.ab-chip:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.ab-chip-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.ab-chip-primary:hover {
+  background: var(--blue-strong, var(--blue));
+  opacity: .92;
+}
+.ab-signal-table {
+  margin-top: 12px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ab-signal-table th, .ab-signal-table td {
+  padding: 9px 16px;
+  text-align: left;
+  color: var(--ink);
+}
+.ab-signal-table th {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--hair);
+}
+.ab-signal-table td {
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.ab-signal-table td.num, .ab-signal-table th.num {
+  text-align: right;
+}
+.ab-signal-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.ab-signal-row-clickable {
+  cursor: pointer;
+}
+.ab-signal-row-clickable:hover td {
+  background: var(--blue-soft);
+}
+.ab-chart {
+  display: block;
+  max-width: 100%;
+  margin: 10px 0 4px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+}
+.ab-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+}
+.ab-list li {
+  margin: 2px 0;
+}
+details {
+  margin-top: 8px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--blue);
+}
+details summary:hover {
+  color: var(--blue-deep);
+}
+
+/* 모바일 — 좁은 말풍선에 맞춰 글자·여백·버튼 크기를 축소 */
+@media (max-width: 600px) {
+  .ab-lead {
+    font-size: 15px;
+  }
+  .ab-note {
+    font-size: 13px;
+  }
+  .ab-chip {
+    font-size: 13.5px;
+    padding: 9px 15px;
+  }
+  .ab-signal-table {
+    font-size: 12.5px;
+  }
+  .ab-signal-table th, .ab-signal-table td {
+    padding: 7px 10px;
+  }
+  .ab-signal-table th {
+    font-size: 12px;
+  }
+}
+/* 한글 조합·긴 기술 식별자도 참고 사항 영역 밖으로 잘리지 않게 표시한다. */
+.ab-caveats { min-width: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+.ab-caveats .ab-list { line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.ab-caveats li { white-space: pre-wrap; font-size: 14px; }
+
+.ab-download a { display: inline-block; padding: 12px 18px; color: #0759b7; background: #e8f0fa; border-radius: 8px; font-size: 15px; font-weight: 600; }
+
+.ab-refinement { margin-top: 16px; color: #475569; line-height: 1.7; }
+
+.ab-scope-options { max-height: 360px; overflow-y: auto; width: 100%; padding: 4px 8px 8px 2px; scrollbar-gutter: stable; }
+.ab-scope-options .ab-chip { flex-shrink: 0; max-width: 100%; overflow-wrap: anywhere; }

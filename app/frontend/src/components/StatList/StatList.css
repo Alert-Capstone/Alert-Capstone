@@ -1,0 +1,80 @@
+/* StatList 스타일 — 항목 테두리 없음, 행 사이 중간선으로만 구분 */
+.stat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+.stat-label {
+  color: var(--ink-2);
+  font-weight: 650;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.stat-right {
+  text-align: right;
+  min-width: 0;
+}
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-value.warn {
+  color: var(--orange);
+}
+.stat-extra {
+  display: block;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+/* 클릭 가능한 행 — 버튼 리셋 + 호버/선택 표시 (StatGrid의 .sg-btn과 동일 패턴) */
+.stat-row-clickable {
+  padding: 0;
+}
+.stat-row-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 6px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background .13s;
+}
+.stat-row-btn:hover {
+  background: var(--blue-soft);
+}
+.stat-row-btn.on .stat-label {
+  color: var(--blue);
+}
+
+/* 모바일 — 글자 크기를 줄이고 긴 라벨은 줄바꿈 허용 */
+@media (max-width: 600px) {
+  .stat-label {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .stat-value {
+    font-size: 20px;
+  }
+  .stat-extra {
+    font-size: 12.5px;
+  }
+}

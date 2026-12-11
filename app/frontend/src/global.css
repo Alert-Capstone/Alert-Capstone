@@ -1,0 +1,98 @@
+/* 전역 스타일 — 애플 스타일 디자인 토큰·글꼴·모션.
+   페이지 그레이(#f5f5f7) 배경 + 흰 카드, 애플 블루-인디고 그라데이션 포인트,
+   frosted glass(블러)와 섬세한 전환 효과. */
+:root {
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --fill: #ebebf0;
+  --fill-2: #e2e2e9;
+  --hair: #d2d2d7;
+  --line: #e8e8ed;
+  --ink: #1d1d1f;
+  --ink-2: #55555c;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --blue-deep: #0058b1;
+  --blue-soft: #e8f1fd;
+  --indigo: #5856d6;
+  --orange: #bf4800;
+  --orange-soft: #fbeadd;
+  --grad: linear-gradient(118deg, #0b6ef2 10%, #5856d6 58%, #a953d8 100%);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .035), 0 8px 24px rgba(0, 0, 0, .055);
+  --shadow-float: 0 2px 6px rgba(0, 0, 0, .06), 0 14px 34px rgba(0, 0, 0, .09);
+  --ease: cubic-bezier(.25, .1, .25, 1);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  font-family: -apple-system, "Malgun Gothic",
+    ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; cursor: pointer; letter-spacing: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(10, 110, 242, .35);
+  outline-offset: 1px;
+}
+::selection { background: var(--blue-soft); }
+
+/* 공통 모션 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* 로딩 표시는 장식이 아니라 상태 전달이므로 reduced-motion에서도 유지한다 */
+  .prog-bar { animation: prog-slide .85s linear infinite !important; }
+  /* 사이드바 열고/닫기(폭·내용 페이드)와 접기 버튼 호버 동작도 상태 변화를
+     보여주는 용도라 reduced-motion에서도 유지한다 — Windows의 "애니메이션
+     효과" 설정이 꺼져 있으면(=OS가 reduced-motion을 요청) 위 전역 규칙이
+     모든 transition·animation을 막아 사이드바가 그냥 뚝 끊기듯 바뀌었다 */
+  .sidebar { transition: width .22s var(--ease) !important; }
+  .sb-content {
+    transition: padding .22s var(--ease), opacity .2s var(--ease) !important;
+  }
+  .sb-collapse:hover .sb-collapse-ico {
+    animation: sb-collapse-nudge .7s ease-in-out infinite !important;
+  }
+  .app-sidebar-reopen:hover svg {
+    animation: app-sidebar-reopen-nudge .7s ease-in-out infinite !important;
+  }
+}
+
+/* 커스텀 스크롤바 — 가늘고 둥근 썸, 트랙은 투명
+   (표준 scrollbar-width/scrollbar-color는 쓰지 않는다 — 최신 Chrome에서
+   이 속성이 선언되면 레거시 ::-webkit-scrollbar-* 커스터마이즈가 무시되고
+   Windows 기본 thin 렌더러가 쓰이며, 거기엔 화살표 버튼이 남는다) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #c6c6cd;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #a9a9b2;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

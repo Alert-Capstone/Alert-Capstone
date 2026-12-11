@@ -1,0 +1,73 @@
+/* ResultTable 스타일 — 흰 면 위 가벼운 표: 헤더는 보조색, 행은 중간선으로만
+   구분, 숫자는 우측 정렬(tabular), 행 호버 하이라이트 */
+.rtable-wrap {
+  margin-top: 12px;
+  max-height: 340px;
+  overflow: auto;
+  background: var(--card);
+  border-radius: 14px;
+}
+.rtable {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+.rtable th, .rtable td {
+  padding: 9px 16px;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--ink);
+}
+.rtable th {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  border-bottom: 1px solid var(--hair);
+}
+.rtable th:first-child, .rtable td:first-child {
+  padding-left: 18px;
+}
+.rtable td {
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.rtable td.num, .rtable th.num {
+  text-align: right;
+}
+.rtable tbody tr:last-child td {
+  border-bottom: none;
+}
+.rtable tbody tr:hover td {
+  background: var(--blue-soft);
+}
+.rtable-more {
+  margin: 8px 18px 12px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+/* 모바일 — 글자·여백을 줄여 한 화면에 더 많은 열이 들어오게 */
+@media (max-width: 600px) {
+  .rtable-wrap {
+    max-height: 280px;
+  }
+  .rtable {
+    font-size: 12.5px;
+  }
+  .rtable th, .rtable td {
+    padding: 7px 10px;
+  }
+  .rtable th:first-child, .rtable td:first-child {
+    padding-left: 12px;
+  }
+  .rtable th {
+    font-size: 12px;
+  }
+  .rtable-more {
+    margin: 6px 12px 10px;
+    font-size: 12.5px;
+  }
+}

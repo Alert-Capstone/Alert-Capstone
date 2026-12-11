@@ -1,0 +1,33 @@
+/* Progress 스타일 — 가는 둥근 트랙 + 좌우로 흐르는 그라데이션 바 */
+.prog {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 180px;
+  padding: 2px 0;
+}
+.prog-label {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.prog-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fill-2);
+  overflow: hidden;
+}
+.prog-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -36%;
+  width: 36%;
+  border-radius: 999px;
+  background: var(--grad);
+  animation: prog-slide .85s linear infinite;
+}
+@keyframes prog-slide {
+  0% { left: -36%; }
+  100% { left: 100%; }
+}

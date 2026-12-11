@@ -1,0 +1,73 @@
+/* SiteSearch — 현장 검색 입력창 + 자동완성 드롭다운 */
+.site-search {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+.ss-ico {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.ss-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--hair);
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 11px 14px 11px 40px;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color .15s, background .15s;
+}
+.ss-input::placeholder {
+  color: var(--ink-2);
+}
+.ss-input:focus {
+  outline: none;
+  background: var(--card);
+  border-color: var(--blue);
+}
+.ss-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  max-height: 280px;
+  overflow-y: auto;
+}
+.ss-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14.5px;
+}
+.ss-opt:hover, .ss-opt.on {
+  background: var(--blue-soft);
+}
+.ss-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ss-count {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  flex-shrink: 0;
+}

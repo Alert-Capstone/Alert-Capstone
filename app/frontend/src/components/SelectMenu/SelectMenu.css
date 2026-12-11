@@ -1,0 +1,11 @@
+/* SelectMenu: 흰색 선택 버튼과 읽기 쉬운 공통 옵션 목록. */
+.select-menu-trigger, .numeric-dashboard .select-menu-trigger, .numeric-page .select-menu-trigger, .prediction-page .select-menu-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; max-width: 100%; padding: 10px 12px; border: 1px solid #b9c5cf; border-radius: 5px; background: #fff; color: #202936; font: inherit; font-size: 16px; line-height: 1.5; text-align: left; cursor: pointer; }
+.select-menu-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-menu-trigger svg, .select-menu-option svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.select-menu-trigger[aria-expanded="true"] { border-color: #245a80; }
+.select-menu-trigger:focus-visible { outline: 2px solid #245a80; outline-offset: 2px; }
+.select-menu-popup { position: fixed; z-index: 1000; left: var(--select-left); top: var(--select-top); bottom: var(--select-bottom); width: var(--select-width); max-height: var(--select-height); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 5px; border: 1px solid #b9c5cf; border-radius: 5px; background: #fff; color: #202936; font: 16px/1.5 system-ui, sans-serif; }
+.select-menu-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; cursor: pointer; overflow-wrap: anywhere; }
+.select-menu-option.highlighted { background: #edf3f8; }
+.select-menu-option[aria-selected="true"] { font-weight: 700; color: #245a80; }
+.select-menu-option > span { min-width: 0; }

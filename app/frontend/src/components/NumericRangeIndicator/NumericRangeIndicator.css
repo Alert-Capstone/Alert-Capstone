@@ -1,0 +1,19 @@
+/* NumericRangeIndicator: 허용 구간은 면, 현재는 세로선, 예측은 점으로 구분. */
+.nri { display: flex; flex-direction: column; gap: 4px; color: #425365; font-size: 16px; font-variant-numeric: tabular-nums; }
+.nri svg { width: 100%; height: auto; display: block; }
+.nri-label { font-size: 16px; font-weight: 600; }
+.nri-current-label { fill: #202936; }
+.nri-bound-label { fill: #202936; }
+.nri-bound-tick { stroke: #245a80; stroke-width: 1.5; }
+.nri-predicted-label { fill: #236493; }
+.nri-guide { fill: none; stroke-width: 1; stroke-dasharray: 3 3; }
+.nri-current-guide { stroke: #465666; }
+.nri-predicted-guide { stroke: #236493; }
+.nri-outside .nri-predicted-label { fill: #ae242b; }
+.nri-outside .nri-predicted-guide { stroke: #ae242b; }
+.nri-track { stroke: #c9d3dd; stroke-width: 2; }
+.nri-band { fill: #c9deee; }
+.nri-current { stroke: #465666; stroke-width: 2; }
+.nri-forecast { fill: #236493; stroke: #f7f8fa; stroke-width: 1.5; }
+.nri-outside .nri-forecast { fill: #ae242b; }
+.nri-missing { color: #647282; font-size: 16px; }

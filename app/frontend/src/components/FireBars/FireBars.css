@@ -1,0 +1,115 @@
+/* FireBars 스타일 — 가로 눈금선 + y축 값이 있는 차트 형식.
+   눈금선은 아주 옅게, 0선(베이스라인)만 또렷하게. 최다일만 진한 파랑 */
+.firebars {
+  padding: 2px 2px 0;
+}
+.fb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+}
+.fb-head span:first-child {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+}
+.fb-total {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.fb-canvas {
+  display: flex;
+  align-items: flex-end;
+}
+.fb-yaxis {
+  position: relative;
+  width: 48px;
+  height: 132px;
+  flex: none;
+}
+.fb-tick {
+  position: absolute;
+  right: 12px;
+  transform: translateY(50%);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fb-barsarea {
+  position: relative;
+  flex: 1;
+  height: 132px;
+}
+.fb-gl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.fb-gl.base {
+  background: var(--hair);
+}
+.fb-cols {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 0 8px;
+}
+.fb-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+}
+.fb-val {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fb-val.max {
+  color: var(--blue-deep);
+  font-weight: 750;
+  font-size: 14px;
+}
+.fb-bar {
+  width: 100%;
+  max-width: 44px;
+  background: #bcd6f5;
+  border-radius: 5px 5px 0 0;
+  transition: height .4s var(--ease);
+}
+.fb-bar.max {
+  background: var(--blue);
+}
+.fb-dates {
+  display: flex;
+  gap: 18px;
+  padding: 8px 8px 0;
+  margin-left: 48px;
+}
+.fb-dates span {
+  flex: 1;
+  text-align: center;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .fb-yaxis { width: 34px; }
+  .fb-cols { gap: 8px; padding: 0 4px; }
+  .fb-dates { gap: 8px; margin-left: 34px; padding: 6px 4px 0; }
+  .fb-val { font-size: 11.5px; }
+  .fb-dates span { font-size: 12px; }
+}

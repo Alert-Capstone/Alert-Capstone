@@ -1,0 +1,8 @@
+duckdb>=1.0
+numpy>=1.26,<3
+Pillow>=10.0
+matplotlib>=3.8
+sqlglot>=25.0          # text-to-SQL AST 검증 (3-B)
+anthropic>=0.40        # LLM 공급자 어댑터 (키 없으면 미사용 — 템플릿/보고서는 무관)
+google-genai>=1.0      # LLM 공급자 어댑터: Gemini (선택, 테스트용)
+openai>=1.50           # LLM 공급자 어댑터: OpenAI (선택, 실사용 전환용)

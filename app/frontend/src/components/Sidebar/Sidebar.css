@@ -1,0 +1,312 @@
+/* Sidebar 스타일 — 애플(macOS) 사이드바 느낌: 배경과 같은 그레이,
+   선택 항목만 흰 필 + 파랑 텍스트, 구분은 여백과 헤어라인 */
+.sidebar {
+  position: relative;
+  width: 240px;
+  flex: none;
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-right: 1px solid rgba(0, 0, 0, .06);
+  display: flex;
+  flex-direction: column;
+  transition: width .22s var(--ease);
+}
+.sidebar.closed {
+  width: 0;
+  border-right: none;
+}
+/* 접힘 애니메이션 중 텍스트를 클리핑하는 건 이 안쪽 래퍼만 — aside 자체에
+   overflow:hidden을 두면 가장자리 밖으로 내민 접기 버튼까지 잘린다.
+   opacity를 padding과 같은 transition 선언에 함께 넣어야 한다 — 별도
+   규칙(.sidebar > *)으로 opacity transition만 추가했더니, 이 선택자와
+   동일 우선순위인 .sb-content 자체 transition 선언(나중에 등장)이
+   shorthand를 통째로 덮어써 opacity transition이 통째로 사라지는
+   문제가 있었다(내용이 뚝 끊기듯 사라져 '애니메이션이 없다'고 보임) */
+.sb-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 24px;
+  overflow: hidden;
+  opacity: 1;
+  transition: padding .22s var(--ease), opacity .2s var(--ease);
+}
+.sidebar.closed .sb-content {
+  padding-left: 0;
+  padding-right: 0;
+  opacity: 0;
+  transition: padding .22s var(--ease), opacity .14s var(--ease);
+}
+/* 닫힘 상태에선 재오픈 버튼(app-sidebar-open/reopen)이 그 역할을 대신하므로
+   완전히 숨긴다 — 안 그러면 폭 0인 사이드바 밖으로 튀어나온 이 버튼이
+   여전히 호버/포커스로 나타나 재오픈 버튼과 자리를 겹친다 */
+.sidebar.closed .sb-collapse {
+  display: none;
+}
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 8px 30px;
+  font-weight: 750;
+  font-size: 16.5px;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 접기 핸들 — 탭바 세로 중앙, 평소엔 숨어 있다가 사이드바에 마우스를
+   올리면 애니메이션으로 나타난다 (늘 보이는 버튼이 아님) */
+.sb-collapse {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 80px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink-2);
+  opacity: 0;
+  transform: translateY(-50%) translateX(-4px);
+  pointer-events: none;
+  transition: opacity .16s var(--ease), transform .16s var(--ease);
+}
+.sidebar:hover .sb-collapse,
+.sb-collapse:focus-visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+.sb-collapse:hover,
+.sb-collapse:active {
+  background: transparent;
+}
+.sb-collapse-ico {
+  width: 32px;
+  height: 32px;
+  transition: color .12s;
+}
+/* 호버 중 계속 왼쪽으로 움직였다가 돌아오기를 반복 */
+@keyframes sb-collapse-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-7px); }
+}
+.sb-collapse:hover .sb-collapse-ico {
+  color: #000;
+  animation: sb-collapse-nudge .7s ease-in-out infinite;
+}
+.sb-mark {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 2px 5px rgba(10, 110, 242, .35));
+  flex: none;
+  color: var(--blue);
+}
+.sb-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sb-menu button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 17px 20px;
+  min-height: 54px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background .15s;
+}
+.sb-menu button {
+  transition: background .15s, transform .12s var(--ease);
+}
+.sb-menu button:active {
+  transform: scale(.98);
+}
+.sb-menu button.on {
+  background: var(--card);
+  color: var(--blue);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+.sb-menu button:not(.on):hover {
+  background: var(--fill);
+}
+.sb-ico {
+  width: 19px;
+  height: 19px;
+}
+.sb-menu .sb-ico {
+  width: 25px;
+  height: 25px;
+}
+.sb-foot {
+  margin-top: auto;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 0 8px;
+}
+.sb-foot p {
+  margin: 0 0 14px;
+}
+.sb-foot .sb-k {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sb-org {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+}
+
+/* 새 채팅 버튼 — 파랑 텍스트 필 */
+.sb-new {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 14px;
+  border: none;
+  background: var(--card);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 11px 13px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  transition: transform .13s var(--ease);
+}
+.sb-new:hover {
+  transform: translateY(-1px);
+}
+.sb-new:active {
+  transform: scale(.98);
+}
+
+/* 대화 기록 목록 — 항목 사이 여백만, 현재 세션만 강조 */
+.sb-hist {
+  margin-top: 20px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sb-hist-title {
+  margin: 0 0 6px;
+  padding: 0 13px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+.sb-hist-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.sb-hist-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sb-hist-item {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-align: left;
+  padding: 8px 13px;
+  border-radius: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-hist-item:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.sb-hist-item.on {
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* 삭제 버튼 — 평소엔 숨기고 행에 마우스 올렸을 때만 표시 */
+.sb-hist-del {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity .12s, background .12s, color .12s;
+}
+.sb-hist-row:hover .sb-hist-del,
+.sb-hist-del:focus-visible {
+  opacity: 1;
+}
+.sb-hist-del:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.sb-hist-del-ico {
+  width: 15px;
+  height: 15px;
+}
+
+/* 태블릿(980px 이하) — 사이드바는 본문을 밀지 않고 위에 떠서 슬라이드
+   인/아웃한다. 터치 기기는 호버가 불확실해 접기 핸들 대신 바깥 탭(스크림)
+   으로 닫는다 — 열기는 본문의 app-sidebar-open 버튼 */
+@media (max-width: 980px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: 280px;
+    height: 100vh;
+    box-shadow: var(--shadow-float);
+    transition: transform .22s var(--ease);
+  }
+  .sidebar.closed {
+    width: 280px;
+    border-right: 1px solid rgba(0, 0, 0, .06);
+    transform: translateX(-100%);
+  }
+  .sidebar.closed > * {
+    opacity: 1;
+  }
+  .sidebar.closed .sb-content {
+    padding: 28px 18px 24px;
+  }
+  .sb-collapse {
+    display: none;
+  }
+}
+
+/* 모바일(600px 이하) — 더 작은 화면 폭에 맞춰 서랍 폭을 줄인다 */
+@media (max-width: 600px) {
+  .sidebar,
+  .sidebar.closed {
+    width: min(82vw, 300px);
+  }
+}

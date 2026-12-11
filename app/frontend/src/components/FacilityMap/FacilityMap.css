@@ -1,0 +1,56 @@
+/* FacilityMap 스타일 — 위젯의 데모 수치 패널·캡션은 숨기고(실데이터 패널로 대체),
+   호버 툴팁만 고대비로 표시 */
+.facility-map {
+  min-height: 420px;
+}
+@media (max-width: 600px) {
+  .facility-map {
+    min-height: 340px;
+  }
+}
+.facility-map .ccw-panel {
+  display: none !important;
+}
+.facility-map .iso-caption {
+  display: none !important;
+}
+.facility-map .ccw-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  max-width: 280px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 7px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* 센서 설치 지점: 항상 파란 외곽선으로 '클릭 가능'을 표시.
+   보이지 않던 히트(hull) 경로에 외곽선을 입혀 블록 전체를 감싼다 */
+.facility-map svg .room > path.hit {
+  opacity: 1 !important;
+  fill: transparent !important;
+  stroke: #0071e3;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: stroke-width .12s;
+}
+.facility-map svg .room:hover > path.hit {
+  stroke-width: 3;
+}
+.facility-map svg .room[data-on] > path.hit {
+  stroke: #0058b1;
+  stroke-width: 3;
+}
+
+/* 반응형(태블릿/모바일)에서는 '클릭 선택 · 좌드래그 회전 · 우드래그 이동 · 휠 줌'
+   조작법 안내 문구가 좁은 화면을 더 복잡하게 만들어 숨긴다 (데스크톱에서만 표시) */
+@media (max-width: 980px) {
+  .facility-map .iso-plate-corner[data-corner="hint"] {
+    display: none !important;
+  }
+}

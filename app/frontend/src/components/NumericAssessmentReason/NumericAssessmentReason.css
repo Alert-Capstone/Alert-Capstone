@@ -1,0 +1,4 @@
+/* NumericAssessmentReason: 판정 근거를 수치와 짧은 문장으로 표시. */
+.nar { min-width: 0; color: #202936; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+.nar p, .numeric-reading .nar p, .nfm .nar p { margin: 8px 0 0; font-size: 16px; color: inherit; line-height: 1.65; }
+.nar-outside > p:first-child { color: #ae242b; }

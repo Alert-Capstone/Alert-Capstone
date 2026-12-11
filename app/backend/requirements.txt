@@ -1,0 +1,10 @@
+fastapi==0.115.*
+numpy>=1.26,<3
+uvicorn==0.30.*
+duckdb==1.*
+sqlglot>=25.0            # text-to-SQL AST 검증 (query.t2sql_validate)
+matplotlib>=3.8          # 보고서 차트 렌더링 (query.report)
+anthropic>=0.40           # LLM 공급자 (키 없으면 결정적 서술로 자동 대체)
+google-genai>=1.0
+openai>=1.50
+playwright>=1.45          # 보고서 HTML -> PDF 변환 (크로미움 출력)

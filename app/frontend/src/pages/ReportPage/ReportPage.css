@@ -1,0 +1,247 @@
+/* ReportPage 스타일 — MapPage와 같은 토큰(흰 카드, radius 20)을 쓰되
+   도면을 크게 두고(min-height 620) 검색바를 그 위에 배치한다 */
+.report-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.rp-inner {
+  padding: 30px 32px 48px;
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.rp-inner > * {
+  animation: rise .45s var(--ease);
+}
+.rp-card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 26px 30px;
+}
+.report-page h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+.rp-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rp-head-row h2 { margin-bottom: 0; }
+.rp-example-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--hair);
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  border-radius: 999px;
+  padding: 9px 16px;
+  transition: background .15s;
+}
+.rp-example-btn:hover {
+  background: var(--fill-2);
+}
+/* 선택한 현장 — 검색·도면보다 위, 카드 맨 위에 크게 표시 */
+.rp-selected-top {
+  margin: 2px 0 18px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.rp-selected-top-empty {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.report-page .site-search {
+  margin: 16px 0 18px;
+  max-width: 440px;
+}
+.rp-map-wrap .facility-map {
+  min-height: 620px;
+}
+
+.rp-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.rp-selected-k {
+  margin: 0 0 2px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.rp-selected-v {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.rp-generate-btn {
+  flex-shrink: 0;
+  border: none;
+  background: var(--grad);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 13px 24px;
+  box-shadow: var(--shadow-float);
+  transition: filter .15s, transform .1s;
+}
+.rp-generate-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.rp-generate-btn:active:not(:disabled) {
+  transform: scale(.98);
+}
+.rp-generate-btn:disabled {
+  background: var(--fill-2);
+  color: var(--ink-2);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.rp-action .prog { margin-top: 18px; }
+.rp-error {
+  margin: 16px 0 0;
+  color: #b3261e;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.rp-preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rp-preview-head h2 { margin: 0; }
+.rp-download-group {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.rp-download-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 9px 18px;
+  transition: background .15s;
+}
+.rp-download-btn:hover:not(:disabled) {
+  background: #d9ebfb;
+}
+.rp-download-btn-pdf {
+  border-color: var(--hair);
+  background: var(--fill);
+  color: var(--ink);
+}
+.rp-download-btn-pdf:hover:not(:disabled) {
+  background: var(--fill-2);
+}
+.rp-download-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.rp-iframe {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+/* 예시 보고서 모달 */
+.rp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 24, .45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  z-index: 100;
+  animation: rise .25s var(--ease);
+}
+.rp-modal {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-float);
+  width: min(1100px, 100%);
+  height: min(860px, 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+}
+.rp-modal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.rp-modal-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+}
+.rp-modal-head button {
+  border: none;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 650;
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+.rp-modal-head button:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.rp-modal .rp-iframe {
+  flex: 1;
+  height: auto;
+}
+
+/* 태블릿 — 사이드바 오버레이 폭과 맞춰 여백만 소폭 조정 */
+@media (max-width: 980px) {
+  .rp-inner { padding: 24px 20px 40px; }
+  .rp-iframe { height: 700px; }
+}
+
+/* 모바일 — 좁은 화면에 맞춰 큰 폭으로 축소 */
+@media (max-width: 600px) {
+  .rp-inner { padding: 56px 14px 32px; gap: 14px; }
+  .rp-card { padding: 18px 16px; }
+  .rp-iframe { height: 440px; }
+  .rp-modal-backdrop { padding: 12px; }
+  .rp-modal { padding: 14px 16px; border-radius: 16px; }
+  .rp-generate-btn { width: 100%; text-align: center; }
+  .rp-action-row { flex-direction: column; align-items: stretch; }
+  .rp-map-wrap .facility-map { min-height: 380px; }
+  .rp-selected-v { font-size: 16px; }
+  .rp-selected-top { font-size: 22px; }
+  .rp-selected-top-empty { font-size: 15px; }
+}
